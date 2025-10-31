@@ -1,0 +1,197 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>7.4 Engage - Learning Task 7.1
+    </title>
+    <style>
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+            background-color: #1a1a1a; /* Dark background */
+            color: #f0f0f0;
+            text-align: center;
+            padding: 20px;
+        }
+
+        h1 {
+            font-weight: 300;
+            letter-spacing: 1px;
+        }
+
+        /* Create a responsive grid for the canvases.
+           It will be 4 wide on desktops, 2 on tablets, and 1 on mobile.
+        */
+        .art-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 25px;
+            max-width: 900px; /* 4*200 + 3*25 */
+            margin: 40px auto;
+            justify-items: center;
+        }
+
+        canvas {
+            width: 200px;
+            height: 200px;
+            /* Add a nice border and shadow to frame each piece of art */
+            border: 1px solid #444;
+            border-radius: 8px;
+            background-color: #fff; /* Default white background for all */
+            box-shadow: 0 4px 10px rgba(0, 0, 0, 0.4);
+        }
+    </style>
+</head>
+<body>
+
+    <h1>7.4 Engage - Learning Task 7.1</h1>
+
+
+    <div class="art-grid">
+        <canvas id="art1" width="200" height="200"></canvas>
+        <canvas id="art2" width="200" height="200"></canvas>
+        <canvas id="art3" width="200" height="200"></canvas>
+        <canvas id="art4" width="200" height="200"></canvas>
+        <canvas id="art5" width="200" height="200"></canvas>
+        <canvas id="art6" width="200" height="200"></canvas>
+        <canvas id="art7" width="200" height="200"></canvas>
+        <canvas id="art8" width="200" height="200"></canvas>
+    </div>
+
+    <script>
+        // Wait for the page to load before we start drawing
+        window.onload = function() {
+            drawArt1();
+            drawArt2();
+            drawArt3();
+            drawArt4();
+            drawArt5();
+            drawArt6();
+            drawArt7();
+            drawArt8();
+        };
+
+        // --- Art 1: Filled Square ---
+        function drawArt1() {
+            const canvas = document.getElementById('art1');
+            const ctx = canvas.getContext('2d');
+            
+            // fillStyle sets the color
+            ctx.fillStyle = '#e74c3c'; // Red
+            // fillRect(x, y, width, height) draws a filled rectangle
+            ctx.fillRect(50, 50, 100, 100);
+        }
+
+        // --- Art 2: Stroked Rectangle ---
+        function drawArt2() {
+            const canvas = document.getElementById('art2');
+            const ctx = canvas.getContext('2d');
+
+            // strokeStyle sets the line color
+            ctx.strokeStyle = '#3498db'; // Blue
+            // lineWidth sets the line thickness
+            ctx.lineWidth = 5;
+            
+            // strokeRect(x, y, width, height) draws an outlined rectangle
+            ctx.strokeRect(50, 50, 100, 100);
+        }
+
+        // --- Art 3: Filled Triangle ---
+        function drawArt3() {
+            const canvas = document.getElementById('art3');
+            const ctx = canvas.getContext('2d');
+            
+            ctx.fillStyle = '#2ecc71'; // Green
+            
+            ctx.beginPath();
+            // moveTo(x, y) moves the "pen"
+            ctx.moveTo(100, 50);  // Top point
+            // lineTo(x, y) draws a line
+            ctx.lineTo(50, 150);  // Bottom-left point
+            ctx.lineTo(150, 150); // Bottom-right point
+            // closePath() connects the last point to the first
+            ctx.closePath();
+            
+            // fill() applies the fillStyle
+            ctx.fill();
+        }
+
+        // --- Art 4: A Single Line ---
+        function drawArt4() {
+            const canvas = document.getElementById('art4');
+            const ctx = canvas.getContext('2d');
+            
+            ctx.strokeStyle = '#f1c40f'; // Yellow
+            ctx.lineWidth = 10;
+
+            ctx.beginPath();
+            ctx.moveTo(50, 100);   // Start point (left-middle)
+            ctx.lineTo(150, 100); // End point (right-middle)
+            ctx.stroke();
+        }
+        
+        // --- Art 5: Filled Pie Slice ---
+        function drawArt5() {
+            const canvas = document.getElementById('art5');
+            const ctx = canvas.getContext('2d');
+            
+            // font sets the text style
+            ctx.fillStyle = '#9b59b6'; // Purple
+            
+            ctx.beginPath();
+            ctx.moveTo(100, 100); // Center of the circle
+            // arc(x, y, radius, startAngle, endAngle)
+            // 
+            // Draw a slice from 0 to 90 degrees (0 to 0.5 * PI)
+            ctx.arc(100, 100, 80, 0, 0.5 * Math.PI);
+            ctx.closePath(); // Connect back to the center
+            ctx.fill();
+        }
+        
+        // --- Art 6: Stroked Semi-Circle ---
+        function drawArt6() {
+            const canvas = document.getElementById('art6');
+            const ctx = canvas.getContext('2d');
+            
+            ctx.strokeStyle = '#e67e22'; // Orange
+            ctx.lineWidth = 5;
+
+            ctx.beginPath();
+            // arc(x, y, radius, startAngle, endAngle)
+            // Draw a half-circle from 180deg (PI) to 0deg (0)
+            ctx.arc(100, 100, 75, Math.PI, 0); 
+            ctx.stroke();
+        }
+
+        // --- Art 7: Filled Circle ---
+        function drawArt7() {
+            const canvas = document.getElementById('art7');
+            const ctx = canvas.getContext('2d');
+            
+            ctx.fillStyle = '#1abc9c'; // Teal
+            
+            ctx.beginPath();
+            // arc(x, y, radius, startAngle, endAngle)
+            ctx.arc(100, 100, 75, 0, 2 * Math.PI); // Full circle
+            ctx.fill();
+        }
+        
+        // --- Art 8: Stroked Circle ---
+        function drawArt8() {
+            const canvas = document.getElementById('art8');
+            const ctx = canvas.getContext('2d');
+
+            ctx.strokeStyle = '#34495e'; // Dark blue
+            ctx.lineWidth = 8;
+
+            ctx.beginPath();
+            ctx.arc(100, 100, 75, 0, 2 * Math.PI); // Full circle
+            ctx.stroke();
+        }
+    </script>
+
+</body>
+</html>
+
+
+
